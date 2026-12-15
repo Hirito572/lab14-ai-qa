@@ -7,7 +7,7 @@
 - `node -v`: **v26.0.0**
 - `npx playwright --version`: **Version 1.62.1**
 
-Энэ репо нь starter-ээс эхэлсэн local Git түүхтэй. AI-аас авсан түүхий санал, сонголт, хассан кейсийг `prompts/` дотор хадгалав; өгөгдөл болон тестийн шалгалтыг өөрөө ажиллуулж `results/`-д бүтэн текст гаралтаар бүртгэсэн. `staff.csv`, `units.csv`, `DATA_DICTIONARY.md` өөрчлөгдөөгүй (`git diff` хоосон).
+Энэ репо нь starter-ээс эхэлсэн local Git түүхтэй. AI-аас авсан түүхий санал, сонголт, хассан кейсийг `prompts/` дотор хадгалав; өгөгдөл болон тестийн шалгалтыг өөрөө ажиллуулж `results/`-д бүтэн текст гаралтаар бүртгэсэн. `staff.csv`, `units.csv`, `DATA_DICTIONARY.md` өөрчлөгдөөгүй (`git diff` хоосон). Цэвэр clone дээр `pytest -v` 24 passed, `npm ci` амжилттай; clone дахь `npx playwright test` browser executable байхгүйгээс тест эхлэхээс өмнө зогссон.
 
 ## Ажил 1 — Шаардлагаас тест кейс
 
@@ -39,7 +39,7 @@ AI DOM-оос `form.auth-form button.btn-primary`-ийг санал болгос
 
 ## Ажил 5 — ISO/IEC 25012 дүрмүүд
 
-Профайл нь 296 өгөгдлийн мөртэй; `staff_id`-ийн 286, email-ийн 283, education-ийн 9 өвөрмөц утга байна. Email-д 8 хоосон утга, бусад баганад профайлаар хоосон нүд 0 гэж гарсан; room-д `мэдээлэл байхгvй` placeholder байгаа тул хоосон биш ч Completeness-д тооцсон. Багана тус бүрийн профайл: `[staff-profile.txt](results/staff-profile.txt).
+Профайл нь 296 өгөгдлийн мөртэй; `staff_id`-ийн 286, email-ийн 283, education-ийн 9 өвөрмөц утга байна. Email-д 8, room-д 1 хоосон нүд, бусад баганад 0 гэж гарсан. Room optional тул хоосон утгыг Completeness-д тооцоогүй; мөн `мэдээлэл байхгvй` placeholder нь нүд хоосон биш ч Completeness дүрмээр missing гэж танигдсан. Багана бүрийн unique утгуудын давтамжтай бүрэн жагсаалт: `[staff-profile.txt](results/staff-profile.txt).
 
 | Код | Дүрэм (толины мөр) | Хэмжүүр | Зөрчилтэй мөр | Мөрийн дугаарууд |
 |---|---|---|---:|---|
