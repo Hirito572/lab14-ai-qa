@@ -16,3 +16,9 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
 
 // TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
 // TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+
+test('self-healing locator — demo-v2.html', async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
+  // AI-ийн санал: шинэ DOM дахь form болон товчийн тогтвортой CSS class.
+  await page.locator('form.auth-form button.btn-primary').click();
+});
