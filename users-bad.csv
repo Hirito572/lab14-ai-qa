@@ -1,0 +1,8 @@
+name,email,age,country,role
+Bad One,user01@example.test,28,Mongolia,QA Engineer
+Bad Two,user01@example.test,31,Japan,Developer
+Bad Three,not-an-email,25,Canada,Analyst
+Bad Four,user04@example.test,0,Chile,Designer
+Bad Five,user05@example.test,200,Kenya,QA Engineer
+Bad Six,user06@example.test,42,,Developer
+Bad Seven,user07@example.test,33,Japan,
