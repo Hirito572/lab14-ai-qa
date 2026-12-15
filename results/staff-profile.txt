@@ -1,0 +1,13 @@
+Нийт: 296 өгөгдлийн мөр; толгой мөр = 1
+staff_id: unique=286; хоосон=0
+lastname: unique=50; хоосон=0
+firstname: unique=53; хоосон=0
+unit_id: unique=12; хоосон=0
+unit_name: unique=12; хоосон=0
+job_title: unique=11; хоосон=0
+education: unique=9; хоосон=0
+email: unique=283; хоосон=8
+ext_phone: unique=285; хоосон=0
+room: unique=187; хоосон=1
+hire_date: unique=288; хоосон=0
+updated_at: unique=196; хоосон=0

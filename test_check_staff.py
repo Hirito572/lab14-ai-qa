@@ -1,15 +1,11 @@
-"""
-Дүрэм бол КОД — тиймээс дүрмийг ч тестлэнэ (Лекц 8).
-Хэмжүүр бүрд дор хаяж: нэг "зөрчил олох ёстой" тест, нэг "цэвэр мөрийг
-зөрчил гэж тоолохгүй" тест бич (false positive-оос сэргийлнэ).
-
-Ажиллуулах:  pytest -v
-"""
-from check_staff import check_uniqueness
+"""Өгөгдлийн дүрэм нь код учраас дүрмүүдээ өөрсдөө тестлэнэ."""
+from check_staff import (
+    check_accuracy, check_completeness, check_consistency, check_timeliness,
+    check_uniqueness, check_validity, k_anonymity,
+)
 
 
 def row(**kw):
-    """Толины бүх дүрмийг хангасан ЦЭВЭР мөр. Шаардлагатай талбараа kw-ээр дар."""
     base = {
         "staff_id": "S10001", "lastname": "Бат", "firstname": "Болд",
         "unit_id": "U01", "unit_name": "Компьютерийн ухааны тэнхим",
@@ -25,13 +21,71 @@ def rows_of(*dicts):
     return [(n, d) for n, d in enumerate(dicts, start=2)]
 
 
+UNITS = {"U01": "Компьютерийн ухааны тэнхим"}
+
+
 def test_u1_exact_duplicate_is_found():
-    rows = rows_of(row(), row())
-    assert [n for n, _ in check_uniqueness(rows)] == [3]
+    assert [n for n, why in check_uniqueness(rows_of(row(), row())) if "U1" in why] == [3]
 
 
 def test_u1_clean_rows_have_no_duplicates():
-    rows = rows_of(row(), row(staff_id="S10002", firstname="Сүх", email="sukh.b@example.edu"))
-    assert check_uniqueness(rows) == []
+    assert check_uniqueness(rows_of(row(), row(staff_id="S10002"))) == []
 
-# TODO: U2 болон бусад 5 хэмжүүрийн тестүүд
+
+def test_u2_reused_id_for_different_person_is_found():
+    assert check_uniqueness(rows_of(row(), row(lastname="Цэцэг"))) == [(3, "U2 staff_id өөр овог/нэртэй хүнд давхар олгогдсон")]
+
+
+def test_completeness_finds_missing_and_placeholder_required_values():
+    found = check_completeness(rows_of(row(email=" "), row(education="мэдээлэл байхгvй")))
+    assert found == [(2, "C1 email хоосон/орлуулагч утгатай"), (3, "C1 education хоосон/орлуулагч утгатай")]
+
+
+def test_completeness_ignores_optional_empty_values():
+    assert check_completeness(rows_of(row(ext_phone="", room=""))) == []
+
+
+def test_validity_finds_invalid_formats_and_future_hire_date():
+    bad = row(staff_id="S1", email="bad", ext_phone="123", room="12", hire_date="2027-01-01", updated_at="2026/01/01")
+    found = check_validity(rows_of(bad))
+    assert len(found) == 6
+    assert {why.split()[0] for _, why in found} == {"V1", "V2", "V3", "V4", "V5", "V6"}
+
+
+def test_validity_accepts_boundary_formats():
+    clean = row(room="321а", ext_phone="0000", hire_date="2026-09-01", updated_at="2024-09-01")
+    assert check_validity(rows_of(clean)) == []
+
+
+def test_consistency_finds_latin_lookalike_in_name():
+    assert check_consistency(rows_of(row(lastname="Бat")))[0][0] == 2
+
+
+def test_consistency_accepts_cyrillic_hyphenated_names_and_categories():
+    assert check_consistency(rows_of(row(lastname="Бат-Эрдэнэ"))) == []
+
+
+def test_accuracy_finds_reference_mismatch():
+    assert check_accuracy(rows_of(row(unit_name="Буруу нэр")), UNITS)[0][0] == 2
+
+
+def test_accuracy_accepts_exact_reference_pair():
+    assert check_accuracy(rows_of(row()), UNITS) == []
+
+
+def test_timeliness_flags_date_before_cutoff():
+    assert check_timeliness(rows_of(row(updated_at="2024-08-31")))[0][0] == 2
+
+
+def test_timeliness_accepts_exact_cutoff_boundary():
+    assert check_timeliness(rows_of(row(updated_at="2024-09-01"))) == []
+
+
+def test_k_anonymity_marks_singleton_combination():
+    rows = rows_of(row(), row(staff_id="S10002", unit_id="U02", unit_name="Өөр"))
+    assert k_anonymity(rows) == [2, 3]
+
+
+def test_k_anonymity_does_not_mark_repeated_combination():
+    rows = rows_of(row(), row(staff_id="S10002", lastname="Цэцэг", education="Магистр"))
+    assert k_anonymity(rows) == []
