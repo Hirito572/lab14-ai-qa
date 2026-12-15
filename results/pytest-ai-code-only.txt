@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 2 items
+
+tests_ai_code_only/test_validators_code_only.py::test_code_accepts_strings_with_at_unless_the_exact_test_domain_suffix PASSED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_code_password_classification PASSED [100%]
+
+============================== 2 passed in 0.01s ===============================

@@ -1,0 +1,47 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa/venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 9 items
+
+tests_ai/test_validators.py::test_email_requires_exactly_one_at_sign FAILED [ 11%]
+tests_ai/test_validators.py::test_email_requires_a_dot_after_at_sign FAILED [ 22%]
+tests_ai/test_validators.py::test_email_local_part_must_not_be_empty FAILED [ 33%]
+tests_ai/test_validators.py::test_email_rejects_the_literal_internal_test_domain PASSED [ 44%]
+tests_ai/test_validators.py::test_email_accepts_literal_spec_boundary_cases PASSED [ 55%]
+tests_ai/test_validators.py::test_password_shorter_than_eight_is_weak PASSED [ 66%]
+tests_ai/test_validators.py::test_password_at_least_eight_without_digit_or_letter_is_medium PASSED [ 77%]
+tests_ai/test_validators.py::test_password_with_both_letter_and_digit_is_strong PASSED [ 88%]
+tests_ai/test_validators.py::test_password_boundary_at_eight_characters PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_email_requires_exactly_one_at_sign ____________________
+
+    def test_email_requires_exactly_one_at_sign():
+>       assert is_valid_email("ana@@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('ana@@example.com')
+
+tests_ai/test_validators.py:6: AssertionError
+___________________ test_email_requires_a_dot_after_at_sign ____________________
+
+    def test_email_requires_a_dot_after_at_sign():
+>       assert is_valid_email("ana@localhost") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('ana@localhost')
+
+tests_ai/test_validators.py:11: AssertionError
+___________________ test_email_local_part_must_not_be_empty ____________________
+
+    def test_email_local_part_must_not_be_empty():
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai/test_validators.py:16: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_requires_exactly_one_at_sign
+FAILED tests_ai/test_validators.py::test_email_requires_a_dot_after_at_sign
+FAILED tests_ai/test_validators.py::test_email_local_part_must_not_be_empty
+========================= 3 failed, 6 passed in 0.03s ==========================
