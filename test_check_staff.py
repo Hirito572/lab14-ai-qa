@@ -45,6 +45,36 @@ def test_completeness_ignores_optional_empty_values():
     assert check_completeness(rows_of(row(ext_phone="", room=""))) == []
 
 
+def test_c2_room_placeholder_is_found():
+    found = check_completeness(rows_of(row(room="-")))
+    assert found == [(2, "C2 room орлуулагч утгатай")]
+
+
+def test_c2_ext_phone_placeholder_is_found():
+    found = check_completeness(rows_of(row(ext_phone="0")))
+    assert found == [(2, "C2 ext_phone орлуулагч утгатай")]
+
+
+
+def test_c2_optional_empty_values_are_allowed():
+    assert check_completeness(
+        rows_of(row(room="", ext_phone=""))
+    ) == []
+
+
+def test_c2_whitespace_only_value_is_found():
+    found = check_completeness(rows_of(row(room=" ")))
+    assert found == [(2, "C2 room орлуулагч утгатай")]
+
+
+
+def test_c2_latin_v_placeholder_is_recognized():
+    found = check_completeness(
+        rows_of(row(room="мэдээлэл байхгvй"))
+    )
+    assert found == [(2, "C2 room орлуулагч утгатай")]
+
+
 def test_validity_finds_invalid_formats_and_future_hire_date():
     bad = row(staff_id="S1", email="bad", ext_phone="123", room="12", hire_date="2027-01-01", updated_at="2026/01/01")
     found = check_validity(rows_of(bad))

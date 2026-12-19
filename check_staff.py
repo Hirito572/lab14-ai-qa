@@ -64,14 +64,24 @@ def check_uniqueness(rows):
             seen_ids.setdefault(staff_id, identity)
     return found
 
-
 # ------------------------------------------------------------------ Completeness
 def check_completeness(rows):
     found = []
+
     for n, r in rows:
+        # C1: Заавал бөглөх талбаруудыг шалгах
         for field in REQUIRED:
             if _is_missing(r.get(field, "")):
                 found.append((n, f"C1 {field} хоосон/орлуулагч утгатай"))
+
+        # C2: Нэмэлт талбаруудын placeholder утгыг шалгах
+        # room болон ext_phone хоосон байж болно.
+        for field in ("room", "ext_phone"):
+            raw_value = r.get(field)
+
+            if raw_value and _is_missing(raw_value):
+                found.append((n, f"C2 {field} орлуулагч утгатай"))
+
     return found
 
 

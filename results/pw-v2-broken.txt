@@ -1,31 +1,24 @@
 
-Running 4 tests using 2 workers
+Running 1 test using 1 worker
 
-(node:91442) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:91441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ✘  2 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v2.html (1ms)
-  ✘  1 [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v1.html (1ms)
-(node:91445) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:91444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ✘  4 [chromium] › tests_pw/login.spec.ts:20:5 › self-healing locator — demo-v2.html (0ms)
-  ✘  3 [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v2.html (0ms)
+  ✘  1 [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v2.html (10.1s)
 
 
   1) [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v2.html ──────────────────────────
 
-    Error: browserType.launch: Executable doesn't exist at /Users/hirito572/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell
-    ╔════════════════════════════════════════════════════════════╗
-    ║ Looks like Playwright was just installed or updated.       ║
-    ║ Please run the following command to download new browsers: ║
-    ║                                                            ║
-    ║     npx playwright install                                 ║
-    ║                                                            ║
-    ║ <3 Playwright Team                                         ║
-    ╚════════════════════════════════════════════════════════════╝
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for locator('#loginBtn')
+
+
+      12 | test(`id локатор — ${DEMO}`, async ({ page }) => {
+      13 |   await page.goto(pageUrl(DEMO));
+    > 14 |   await page.locator('#loginBtn').click();
+         |                                   ^
+      15 | });
+      16 |
+      17 | // TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
+        at /Users/hirito572/Desktop/chanariin batalgaa ba turshilt/lab14-ai-qa/tests_pw/login.spec.ts:14:35
 
     Error Context: test-results/login-id-локатор-—-demo-v2-html-chromium/error-context.md
 
@@ -37,74 +30,5 @@ Running 4 tests using 2 workers
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  2) [chromium] › tests_pw/login.spec.ts:20:5 › self-healing locator — demo-v2.html ────────────────
-
-    Error: browserType.launch: Executable doesn't exist at /Users/hirito572/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell
-    ╔════════════════════════════════════════════════════════════╗
-    ║ Looks like Playwright was just installed or updated.       ║
-    ║ Please run the following command to download new browsers: ║
-    ║                                                            ║
-    ║     npx playwright install                                 ║
-    ║                                                            ║
-    ║ <3 Playwright Team                                         ║
-    ╚════════════════════════════════════════════════════════════╝
-
-    Error Context: test-results/login-self-healing-locator-—-demo-v2-html-chromium/error-context.md
-
-    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/login-self-healing-locator-—-demo-v2-html-chromium/trace.zip
-    Usage:
-
-        npx playwright show-trace test-results/login-self-healing-locator-—-demo-v2-html-chromium/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-  3) [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v1.html ──────────────────
-
-    Error: browserType.launch: Executable doesn't exist at /Users/hirito572/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell
-    ╔════════════════════════════════════════════════════════════╗
-    ║ Looks like Playwright was just installed or updated.       ║
-    ║ Please run the following command to download new browsers: ║
-    ║                                                            ║
-    ║     npx playwright install                                 ║
-    ║                                                            ║
-    ║ <3 Playwright Team                                         ║
-    ╚════════════════════════════════════════════════════════════╝
-
-    Error Context: test-results/semantic-семантик-локатор-—-demo-v1-html-chromium/error-context.md
-
-    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/semantic-семантик-локатор-—-demo-v1-html-chromium/trace.zip
-    Usage:
-
-        npx playwright show-trace test-results/semantic-семантик-локатор-—-demo-v1-html-chromium/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-  4) [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v2.html ──────────────────
-
-    Error: browserType.launch: Executable doesn't exist at /Users/hirito572/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell
-    ╔════════════════════════════════════════════════════════════╗
-    ║ Looks like Playwright was just installed or updated.       ║
-    ║ Please run the following command to download new browsers: ║
-    ║                                                            ║
-    ║     npx playwright install                                 ║
-    ║                                                            ║
-    ║ <3 Playwright Team                                         ║
-    ╚════════════════════════════════════════════════════════════╝
-
-    Error Context: test-results/semantic-семантик-локатор-—-demo-v2-html-chromium/error-context.md
-
-    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/semantic-семантик-локатор-—-demo-v2-html-chromium/trace.zip
-    Usage:
-
-        npx playwright show-trace test-results/semantic-семантик-локатор-—-demo-v2-html-chromium/trace.zip
-
-    ────────────────────────────────────────────────────────────────────────────────────────────────
-
-  4 failed
+  1 failed
     [chromium] › tests_pw/login.spec.ts:12:5 › id локатор — demo-v2.html ───────────────────────────
-    [chromium] › tests_pw/login.spec.ts:20:5 › self-healing locator — demo-v2.html ─────────────────
-    [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v1.html ───────────────────
-    [chromium] › tests_pw/semantic.spec.ts:8:7 › семантик локатор — demo-v2.html ───────────────────
