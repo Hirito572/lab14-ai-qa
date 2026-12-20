@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+collecting ... collected 21 items
+
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [  4%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [  9%]
+test_check_staff.py::test_u2_reused_id_for_different_person_is_found PASSED [ 14%]
+test_check_staff.py::test_completeness_finds_missing_and_placeholder_required_values PASSED [ 19%]
+test_check_staff.py::test_completeness_ignores_optional_empty_values PASSED [ 23%]
+test_check_staff.py::test_c2_room_placeholder_is_found PASSED            [ 28%]
+test_check_staff.py::test_c2_ext_phone_placeholder_is_found PASSED       [ 33%]
+test_check_staff.py::test_c2_optional_empty_values_are_allowed PASSED    [ 38%]
+test_check_staff.py::test_c2_whitespace_only_value_is_found PASSED       [ 42%]
+test_check_staff.py::test_c2_latin_v_placeholder_is_recognized PASSED    [ 47%]
+test_check_staff.py::test_validity_finds_invalid_formats_and_future_hire_date PASSED [ 52%]
+test_check_staff.py::test_validity_accepts_boundary_formats PASSED       [ 57%]
+test_check_staff.py::test_consistency_finds_latin_lookalike_in_name PASSED [ 61%]
+test_check_staff.py::test_consistency_accepts_cyrillic_hyphenated_names_and_categories PASSED [ 66%]
+test_check_staff.py::test_accuracy_finds_reference_mismatch PASSED       [ 71%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_pair PASSED   [ 76%]
+test_check_staff.py::test_timeliness_flags_date_before_cutoff PASSED     [ 80%]
+test_check_staff.py::test_timeliness_accepts_exact_cutoff_boundary PASSED [ 85%]
+test_check_staff.py::test_k_anonymity_marks_singleton_combination PASSED [ 90%]
+test_check_staff.py::test_k_anonymity_does_not_mark_repeated_combination PASSED [ 95%]
+test_check_staff.py::test_completeness_matches_staff_csv_rows_and_columns PASSED [100%]
+
+============================== 21 passed in 0.02s ==============================

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test } from '@playwright/test';
 import { pathToFileURL } from 'url';
 import path from 'path';
 
@@ -14,8 +14,8 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3. CSS сонголтыг v2 дээр, үүрэг ба нэрийг semantic.spec.ts дотор шалгана.
+
 
 test('AI-аас санал болгосон CSS locator — demo-v2.html', async ({ page }) => {
   await page.goto(pageUrl('demo-v2.html'));

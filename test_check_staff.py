@@ -1,7 +1,9 @@
 """Өгөгдлийн дүрэм нь код учраас дүрмүүдээ өөрсдөө тестлэнэ."""
+from pathlib import Path
+
 from check_staff import (
     check_accuracy, check_completeness, check_consistency, check_timeliness,
-    check_uniqueness, check_validity, k_anonymity,
+    check_uniqueness, check_validity, k_anonymity, load,
 )
 
 
@@ -119,3 +121,17 @@ def test_k_anonymity_marks_singleton_combination():
 def test_k_anonymity_does_not_mark_repeated_combination():
     rows = rows_of(row(), row(staff_id="S10002", lastname="Цэцэг", education="Магистр"))
     assert k_anonymity(rows) == []
+
+
+def test_completeness_matches_staff_csv_rows_and_columns():
+    rows = load(Path(__file__).with_name("staff.csv"))
+    assert len(rows) == 296
+    findings = check_completeness(rows)
+    actual = [(n, *message.split()[:2]) for n, message in findings]
+    expected = (
+        [(n, "C1", "email") for n in (29, 56, 66, 69, 105, 141, 143, 160)]
+        + [(n, "C2", "room") for n in (53, 91, 95, 152, 199, 219, 259)]
+        + [(n, "C2", "ext_phone") for n in (85, 94, 233)]
+    )
+    assert sorted(actual) == sorted(expected)
+    assert len({n for n, _, _ in actual}) == 18

@@ -1,0 +1,47 @@
+name: Lab 14 verification
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check staff rows and validators
+        run: |
+          python3 -m pip install pytest
+          python3 -m pytest -q
+          python3 check_staff.py staff.csv units.csv | tee /tmp/actual-staff.txt
+          diff -u results/check_staff.txt /tmp/actual-staff.txt
+      - name: Install the locked Playwright version and Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Compare ID, CSS and role locators
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/locator-results
+          run_case() {
+            DEMO="$1" npx playwright test "$2" -g "$3" 2>&1 | tee "/tmp/locator-results/$4.txt"
+          }
+          run_case demo-v1.html login.spec.ts 'id локатор' pw-v1
+          if run_case demo-v2.html login.spec.ts 'id локатор' pw-v2-broken; then
+            echo 'Expected #loginBtn to be absent in v2'
+            exit 1
+          fi
+          grep -F 'TimeoutError: locator.click' /tmp/locator-results/pw-v2-broken.txt
+          grep -F "waiting for locator('#loginBtn')" /tmp/locator-results/pw-v2-broken.txt
+          run_case demo-v2.html login.spec.ts 'CSS locator' pw-v2-healed
+          run_case demo-v1.html semantic.spec.ts 'demo-v1' pw-semantic-v1
+          run_case demo-v2.html semantic.spec.ts 'demo-v2' pw-semantic-v2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chromium-logs
+          path: /tmp/locator-results/*.txt
+          if-no-files-found: warn

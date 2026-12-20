@@ -1,34 +1,35 @@
 ============================= test session starts ==============================
-platform darwin -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa/venv/bin/python3.14
-cachedir: .pytest_cache
-rootdir: /Users/hirito572/Documents/Codex/2026-12-15/en/lab14-ai-qa
-configfile: pyproject.toml
-testpaths: tests_ai, test_check_staff.py
-collecting ... collected 24 items
+collecting ... collected 30 items
 
-tests_ai/test_validators.py::test_email_requires_exactly_one_at_sign PASSED [  4%]
-tests_ai/test_validators.py::test_email_requires_a_dot_after_at_sign PASSED [  8%]
-tests_ai/test_validators.py::test_email_local_part_must_not_be_empty PASSED [ 12%]
-tests_ai/test_validators.py::test_email_rejects_the_literal_internal_test_domain PASSED [ 16%]
-tests_ai/test_validators.py::test_email_accepts_literal_spec_boundary_cases PASSED [ 20%]
-tests_ai/test_validators.py::test_password_shorter_than_eight_is_weak PASSED [ 25%]
-tests_ai/test_validators.py::test_password_at_least_eight_without_digit_or_letter_is_medium PASSED [ 29%]
-tests_ai/test_validators.py::test_password_with_both_letter_and_digit_is_strong PASSED [ 33%]
-tests_ai/test_validators.py::test_password_boundary_at_eight_characters PASSED [ 37%]
-test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 41%]
-test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 45%]
-test_check_staff.py::test_u2_reused_id_for_different_person_is_found PASSED [ 50%]
-test_check_staff.py::test_completeness_finds_missing_and_placeholder_required_values PASSED [ 54%]
-test_check_staff.py::test_completeness_ignores_optional_empty_values PASSED [ 58%]
-test_check_staff.py::test_validity_finds_invalid_formats_and_future_hire_date PASSED [ 62%]
-test_check_staff.py::test_validity_accepts_boundary_formats PASSED       [ 66%]
-test_check_staff.py::test_consistency_finds_latin_lookalike_in_name PASSED [ 70%]
-test_check_staff.py::test_consistency_accepts_cyrillic_hyphenated_names_and_categories PASSED [ 75%]
-test_check_staff.py::test_accuracy_finds_reference_mismatch PASSED       [ 79%]
+tests_ai/test_validators.py::test_email_requires_exactly_one_at_sign PASSED [  3%]
+tests_ai/test_validators.py::test_email_requires_a_dot_after_at_sign PASSED [  6%]
+tests_ai/test_validators.py::test_email_local_part_must_not_be_empty PASSED [ 10%]
+tests_ai/test_validators.py::test_email_rejects_the_literal_internal_test_domain PASSED [ 13%]
+tests_ai/test_validators.py::test_email_accepts_literal_spec_boundary_cases PASSED [ 16%]
+tests_ai/test_validators.py::test_password_shorter_than_eight_is_weak PASSED [ 20%]
+tests_ai/test_validators.py::test_password_at_least_eight_without_digit_or_letter_is_medium PASSED [ 23%]
+tests_ai/test_validators.py::test_password_with_both_letter_and_digit_is_strong PASSED [ 26%]
+tests_ai/test_validators.py::test_password_boundary_at_eight_characters PASSED [ 30%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 33%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 36%]
+test_check_staff.py::test_u2_reused_id_for_different_person_is_found PASSED [ 40%]
+test_check_staff.py::test_completeness_finds_missing_and_placeholder_required_values PASSED [ 43%]
+test_check_staff.py::test_completeness_ignores_optional_empty_values PASSED [ 46%]
+test_check_staff.py::test_c2_room_placeholder_is_found PASSED            [ 50%]
+test_check_staff.py::test_c2_ext_phone_placeholder_is_found PASSED       [ 53%]
+test_check_staff.py::test_c2_optional_empty_values_are_allowed PASSED    [ 56%]
+test_check_staff.py::test_c2_whitespace_only_value_is_found PASSED       [ 60%]
+test_check_staff.py::test_c2_latin_v_placeholder_is_recognized PASSED    [ 63%]
+test_check_staff.py::test_validity_finds_invalid_formats_and_future_hire_date PASSED [ 66%]
+test_check_staff.py::test_validity_accepts_boundary_formats PASSED       [ 70%]
+test_check_staff.py::test_consistency_finds_latin_lookalike_in_name PASSED [ 73%]
+test_check_staff.py::test_consistency_accepts_cyrillic_hyphenated_names_and_categories PASSED [ 76%]
+test_check_staff.py::test_accuracy_finds_reference_mismatch PASSED       [ 80%]
 test_check_staff.py::test_accuracy_accepts_exact_reference_pair PASSED   [ 83%]
-test_check_staff.py::test_timeliness_flags_date_before_cutoff PASSED     [ 87%]
-test_check_staff.py::test_timeliness_accepts_exact_cutoff_boundary PASSED [ 91%]
-test_check_staff.py::test_k_anonymity_marks_singleton_combination PASSED [ 95%]
-test_check_staff.py::test_k_anonymity_does_not_mark_repeated_combination PASSED [100%]
+test_check_staff.py::test_timeliness_flags_date_before_cutoff PASSED     [ 86%]
+test_check_staff.py::test_timeliness_accepts_exact_cutoff_boundary PASSED [ 90%]
+test_check_staff.py::test_k_anonymity_marks_singleton_combination PASSED [ 93%]
+test_check_staff.py::test_k_anonymity_does_not_mark_repeated_combination PASSED [ 96%]
+test_check_staff.py::test_completeness_matches_staff_csv_rows_and_columns PASSED [100%]
 
-============================== 24 passed in 0.03s ==============================
+============================== 30 passed in 0.03s ==============================
